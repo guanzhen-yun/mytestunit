@@ -1,0 +1,79 @@
+实现自动化构建起码需要具备以下两个条件：
+   一台持续集成服务器  可以从代码托管服务器自动拉取最新代码，并进行代码的编译打包并最终输出app的安装包，同时发邮件通知团队成员持续集成结果
+   一个大家可访问的Web页面 可以为不同的项目创建不同的构建机制，提供定时自动构建和用户手动构建两种触发方式
+
+Tomcat的下载和启动
+http://tomcat.apache.org   下载tar.gz 或者zip都可
+
+在tomcat bin 目录 ./startup.sh  启动Tomcat服务器
+chmod u+x *.sh  在bin目录添加权限
+
+localhost:8080   可以在浏览器打开
+
+Jenkins的下载和运行
+  http://jenkins-ci.org   下载jenkins.war   将这个文件复制到Tomcat的webapps目录下面  重启Tomcat  在浏览器访问http://localhost:8080/jenkins/
+
+Jenkins插件的安装
+   Gradle plugin 用于支持Jenkins执行Gradle构建脚本
+   GIT plugin 用于支持Jenkins拉取远程代码托管服务器的Git仓库
+   Subversion Plug-in  SVN方式托管的，用于支持Jenkins拉取远程代码托管服务器的SVN仓库
+   SSH Credentials Plugin SSH证书插件，用于支持Jenkins本地存储SSH证书
+
+   系统管理   配置系统全局路径  管理插件  安全设置
+
+   插件管理 --> 可选插件选项卡 搜索上面的插件进行安装  安装完成后重启Jenkins
+
+
+Jenkins全局配置
+   系统管理 --> 系统配置/全局工具配置   全局配置页面:  JDK Android SDK  Git  SVN  和 Gradle 环境的配置
+
+     配置JDK环境 全局工具配置-> JDK  设置 别名和JDK_HOME   把自动安装选项取消
+     配置Android SDK环境  系统配置-> 全局属性  环境变量   设置键值对:  ANDROID_HOME  sdk路径
+     配置Git环境  全局工具配置 -> Git installations  -> Git
+     配置SVN环境  Subversion
+     配置Gradle环境  全局工具配置 -> Gradle Gradle安装  name  GRADLE_HOME    .gradle/wrapper/dists/gradle-8.9-all/6m0mbzute7p0zdleavqlib88a/gradle-8.9
+
+JOB相关的操作
+    JOB的创建  新建任务  构建一个自由风格的软件项目
+    JOB的配置  配置  源码管理 Git Repositoty URL  指定分支
+          如果是以SSH方式访问Git 还需要配置Credentials  点击Add -> 选择SSH Username with private key 方式
+                系统管理--> 凭据配置   选择Type
+
+
+    Gradle的配置
+        增加构建步骤 --> Invoke Gradle script
+            主要配置 Tasks 填入需要执行的Gradle任务列表
+            Root Build script  工程的根目录  如果工程遵循Android Studio标准的项目结构，可以不显示指定  ${WORKSPACE}  是Jenkins预定义的环境变量
+            Build File 指定构建文件的位置 如果构建文件遵循默认的build.gradle命名 则此处可以不显示指定  ${WORKSPACE}/build.gradle
+
+    构建触发器的配置
+        配置构建触发器
+        Poll SCM  设置定时检测代码服务器是否有代码更新，如果有则拉取并构建 否则不执行构建     轮询SCM       日程表     H/10 * * * *    设置每隔10分钟检查一次
+        Build periodically  设置定时器周期性的执行构建任务     定时构建  H 8 * * *    设置每天8点准时构建
+
+    参数化构建
+        参数化构建过程  添加参数
+
+Jenkins预定义的环境变量
+    Jenkins预先定义好的环境变量
+       BUILD_NUMBER 当前构建的number  153
+       BUILD_ID
+       BUILD_DISPLAY_NAME  #995
+       JOB_NAME    bittorrent
+       BUILD_TAG   jenkins-${JOB_NAME}-${BUILD_NUMBER}
+       EXECUTOR_NUMBER
+       NODE_NAME    master
+       NODE_LABELS
+       WORKSPACE
+       JENKINS_HOME
+       JENKINS_URL  http://server:port/jenkins/
+       BUILD_URL  http://server:port/jenkins/job/foo/15/
+       JOB_URL  http://server:port/jenkins/job/foo/
+       SVN_REVISION   revision number
+       SVN_URL
+
+
+
+
+
+

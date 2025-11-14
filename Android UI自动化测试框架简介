@@ -1,0 +1,38 @@
+Monkey   MonkeyTalk  Robotium  UIAutomator   Appium
+
+Monkey
+     只能对应用的APK包进行测试，存在一定的局限性
+     测试使用的事件流数据是随机生成的，不能自定义
+     可以针对Monkey测试的对象、事件的数量，类型，频率等进行设置
+     adb shell monkey
+
+MonkeyRunner  java1.8可以  ~/Library/Android/sdk/tools/bin/monkeyrunner ./test_script.py
+    使用MonkeyRunner提供的API可以实现在Android代码之外定义特定命令和事件控制Android真实设备和模拟器 或者用来运行单元测试套件等
+
+    多设备控制  MonkeyRunner API可以跨越不同的设备和模拟器实施测试套件，我们可以一次连接上所有的真实设备或者模拟器，然后执行一个或者多个测试
+    功能测试  可以为应用自动执行一次功能测试，测试者只需要提供触摸等事件的输入值，然后观察输出结果的截屏即可
+    回归测试 可以运行某个应用 并将结果截屏后与已知的正确结果的截屏进行对比，从而对应用进行功能的回归
+    可扩展的自动化 MonkeyRunner是一个API工具包，测试者可以使用Python模块和程序开发一套系统来控制Android设备，MonkeyRunner使用Jython 从而实现MonkeyRunner API与Android框架轻松地进行交互
+    Monkey 和 MonkeyRunner 基于坐标点的测试框架
+
+UIAutomator    Android4.1发布的Android UI自动化测试工具  基本支持所有Android事件操作 例如点击、滑动、文本输入等，它不需要使用者了解代码的实现细节
+   在4.3以下的系统无法根据控件ID进行操作，对Web页面只支持根据坐标进行点击操作
+   Android SDK4.1中提供了以下工具来实现UI自动化测试
+      uiautomatorviewer 一个图形界面工具用来扫描和分析应用中的UI控件  java1.8
+          cd ~/Library/Android/sdk/tools/lib/
+          mkdir aarch64
+          cp x86_64/* aarch64/
+      uiautomator 用于实现自动化测试的函数库，包含创建UI测试所需的各种API和执行自动化测试的引擎，这个函数库的使用需要满足两个条件  SDK Tools 21+    SDK Platform 16+
+
+
+
+Robotium   对应用进行黑盒测试，提供的API封装了很多便捷的方法，使得开发者可以模拟各种手势操作，例如点击、长按、滑动、给控件赋值等，同时提供了查找和断言等API接口，方便对应用的控件进行各种操作
+    既可以针对源码进行测试，也可以针对APK文件进行测试，不过在对APK进行测试之前，需要确保被测试的APK和测试项目具有相同的签名
+    UIAutomator 和  Robotium 是基于控件的测试框架
+
+Espresso API更加精确，并且规模更小更简洁，容易学习  目标是人开发者写出更简洁的针对Android应用的UI测试代码
+    集成在Testing Support Library中
+
+Appium 支持Native app Hybrid app  和 Web app的测试  同时支持Android和ios平台  可以非常快捷的创建自动化测试用例
+    基于Selenium的client库 因此它可以使用多种语言编写测试用例，包括Java Object-C  python Ruby NodeJs等 开发者可以自由选择自己擅长的语言
+    环境部署相比其他框架要更复杂和烦琐，而且运行时依赖较多。Appium的社区支持良好

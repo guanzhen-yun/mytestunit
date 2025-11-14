@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter xmlns="https://github.com/spotbugs/filter/3.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://github.com/spotbugs/filter https://raw.githubusercontent.com/spotbugs/spotbugs/3.1.0/spotbugs/etc/findbugsfilter.xsd">
+
+    <!-- 示例1：按类名排除 -->
+    <Match>
+        <Class name="com.example.GeneratedClass" />
+    </Match>
+
+    <!-- 示例2：按包名排除 -->
+    <Match>
+        <Package name="com.example.thirdparty.*" />
+    </Match>
+
+    <!-- 示例3：按Bug类型排除（如忽略空字符串检查） -->
+    <Match>
+        <Bug pattern="EQ_DOESNT_OVERRIDE_EQUALS" />
+    </Match>
+
+    <!-- 示例4：按行号排除（精确到方法） -->
+    <Match>
+        <Class name="com.example.MyClass" />
+        <Method name="deprecatedMethod" />
+        <Bug code="DEPRECATION" />
+    </Match>
+
+    <!-- 示例5：排除测试代码 -->
+    <Match>
+        <Package name="~test\..*" />
+    </Match>
+</FindBugsFilter>

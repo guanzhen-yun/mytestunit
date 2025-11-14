@@ -1,0 +1,21 @@
+Java单元测试框架JUnit
+@Test
+assertEquals   assertNotEquals  fail assertTrue
+
+@Before  @After
+@BeforeClass 执行一个测试类的所有测试方法之前，会调用一次这个测试类中被@BeforeClass标记的方法
+@AfterClass
+@Ignore 测试类中某些测试方法可能暂时处于不可测试阶段，那么为了保证不影响整个测试类的正常运行，可以使用这个标记
+
+
+Android单元测试框架 Robolectric 3.0
+   对Anroid中Activity Fragment Service BroadcastReceiver 等组件单元测试
+   日志输出 网络请求 数据库
+
+Java模拟测试框架Mockito   用于Java开发的模拟测试框架
+    行为的验证   Mock方法或@Mock    verify
+
+    Stub(桩函数)的使用    Stub用来完全模拟外部依赖
+
+    还支持Mock参数匹配，对真实的对象执行Spy操作
+

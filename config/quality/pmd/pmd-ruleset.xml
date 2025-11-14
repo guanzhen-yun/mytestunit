@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="MyProject PMD Ruleset"
+    xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+
+    <description>
+        我们项目的自定义PMD规则集。
+        主要引入了最佳实践、代码风格和潜在错误三大类规则，并根据项目情况进行微调。
+    </description>
+
+    <!-- 1. 引入整个“最佳实践”规则集，但排除几条不适用的 -->
+    <rule ref="rulesets/java/bestpractices.xml">
+        <!-- 单元测试有时可以没有断言，比如只是为了测试是否抛出异常 -->
+        <exclude name="JUnitTestsShouldIncludeAssert"/>
+        <!-- 在Android开发中，打印堆栈是调试的常用手段，暂时不禁用 -->
+        <exclude name="AvoidPrintStackTrace"/>
+    </rule>
+
+    <!-- 2. 引入整个“代码风格”规则集，并排除与IDE格式化冲突的规则 -->
+    <rule ref="rulesets/java/codestyle.xml">
+        <!-- 长方法名有时是必要的，交给团队Code Review判断 -->
+        <exclude name="LongVariable"/>
+        <!-- 默认的缩进检查可能与IDE配置冲突，通常由IDE的格式化功能保证 -->
+        <exclude name="ControlStatementBraces"/>
+    </rule>
+
+    <!-- 3. 引入整个“设计问题”规则集 -->
+    <rule ref="rulesets/java/design.xml"/>
+
+    <!-- 4. 引入整个“易错问题”规则集 -->
+    <rule ref="rulesets/java/errorprone.xml">
+        <!-- Android的 Parcelable.Creator<T> 实现会产生这个警告，必须排除 -->
+        <exclude name="BeanMembersShouldSerialize"/>
+    </rule>
+
+    <!-- 5. 引入整个“性能问题”规则集 -->
+    <rule ref="rulesets/java/performance.xml"/>
+
+    <!-- 6. 单独引入一条规则，并自定义其属性 -->
+    <!-- 检查代码行数，将默认的1000行改为800行，促使大家写更小的类 -->
+    <rule ref="rulesets/java/design.xml/ExcessiveClassLength">
+        <properties>
+            <property name="minimum" value="800"/>
+        </properties>
+    </rule>
+
+</ruleset>

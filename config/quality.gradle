@@ -1,0 +1,78 @@
+
+apply plugin: 'checkstyle'
+//apply plugin: 'findbugs'  已被移除
+apply plugin: 'pmd'
+
+//设置CheckStyle版本
+checkstyle {
+    ignoreFailures = false
+    showViolations true
+    toolVersion '8.0'
+}
+
+//设置配置文件
+task checkstyle(type: Checkstyle) {
+    description 'Check code standard'
+    group 'verification'
+
+    configFile file("${project.rootDir}/config/quality/checkstyle/checkstyle.xml")
+    configProperties.checkstyleSuppressionsPath = file("${project.rootDir}/config/quality/checkstyle/suppressions.xml")
+
+    source 'src'
+    include '**/*.java'
+    exclude '**/gen/**'
+    exclude '**/test/**'
+    exclude '**/androidTest/**'
+
+    classpath = files()
+}
+//task findbugs(type: FindBugs, dependsOn: assembleDebug) {
+//    ignoreFailures = false
+//    effort = "max"
+//    reportLevel = "high"
+//    excludeFilter = new File("${project.rootDir}/config/quality/findbugs/findbugs-filter.xml")
+//    classex = files("${project.rootDir}/app/build/intermediates/classes")
+//
+//    source = 'src'
+//    include = '**/*.java'
+//    exclude = '**/gen/**'
+//
+//    reports {
+//        xml.enabled = false
+//        html.enabled = true
+//        xml {
+//            destination "$project.buildDir/reports/findbugs/findbugs.xml"
+//        }
+//        html {
+//            destination "$project.buildDir/reports/findbugs/findbugs.html"
+//        }
+//    }
+//
+//    classpath = files()
+//}
+
+task pmd(type: Pmd) {
+    ignoreFailures = false
+    ruleSetFiles = files("${project.rootDir}/config/quality/pmd/pmd-ruleset.xml")
+    ruleSets = []
+
+    source 'src'
+    include '**/*.java'
+    exclude '**/gen/**'
+
+    reports {
+        xml {
+            required = false
+            description "$project.buildDir/reports/pmd/pmd.xml"
+        }
+        html {
+            required = true
+            description "$project.buildDir/reports/pmd/pmd.html)"
+        }
+    }
+}
+
+// 每次编绎时都进行checkstyle检测
+project.afterEvaluate {
+    preBuild.dependsOn 'checkstyle'
+}

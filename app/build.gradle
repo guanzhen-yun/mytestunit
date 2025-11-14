@@ -1,0 +1,88 @@
+import com.github.spotbugs.snom.SpotBugsTask
+
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+apply plugin: 'com.github.spotbugs'
+
+apply from: '../config/quality.gradle'
+
+android {
+    namespace 'com.example.mytestunit'
+    compileSdk 35
+    buildFeatures {
+        buildConfig true
+    }
+
+    defaultConfig {
+        applicationId "com.example.mytestunit"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    testOptions {
+        unitTests {
+            // Add this block to your unitTests configuration
+            all {
+                jvmArgs '--add-opens', 'java.base/java.lang=ALL-UNNAMED'
+                jvmArgs '--add-opens', 'java.base/java.util=ALL-UNNAMED'
+            }
+        }
+    }
+
+    lintOptions {
+        abortOnError true
+        xmlReport false
+        htmlReport true
+        lintConfig file("${project.rootDir}/config/quality/lint/lint.xml")
+        htmlOutput file("${project.buildDir}/reports/lint/lint-result.html")
+        xmlOutput file("${project.buildDir}/reports/lint/lint-result.xml")
+    }
+}
+
+dependencies {
+
+    implementation libs.appcompat
+    implementation libs.material
+    testImplementation libs.junit
+    testImplementation 'org.robolectric:robolectric:4.11.1' // Or a more recent version
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+
+    testImplementation 'org.mockito:mockito-core:1.+'
+    androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.3.0'
+}
+
+spotbugs {
+    ignoreFailures = false
+    excludeFilter = file("${project.rootDir}/config/quality/findbugs/findbugs-filter.xml") // You can still use your findbugs filter
+}
+
+tasks.withType(SpotBugsTask) { task ->
+    reports {
+        xml.enabled = false
+        html {
+            enabled = true
+            destination = file("${project.buildDir}/reports/spotbugs/spotbugs.html")
+        }
+    }
+    sourceDirs = files('src/main/java')
+    classes = files("${project.buildDir}/intermediates/javac/debug/compileDebugJavaWithJavac/classes") // Correct path for classes
+    auxClassPaths = files()
+}

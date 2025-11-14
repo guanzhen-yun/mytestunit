@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <issue id="MissingTranslation" severity="ignore" />
+
+    <issue id="IconDuplicates" severity="ignore" />
+    <issue id="IconDensities" severity="ignore" />
+    <issue id="IconMissingDensityFolder" severity="ignore" />
+
+    <issue id="HardcodedText" severity="error" />
+
+    <issue id="ContentDescription" severity="warning" />
+
+    <issue id="NewApi" severity="error" />
+
+    <issue id="all">
+        <path regexp=".*gen/.*" />
+        <path regexp=".*generated/.*" />
+    </issue>
+
+    <issue id="UnusedResources">
+        <ignore path="src/test/res" />
+        <ignore path="src/androidTest/res" />
+    </issue>
+
+    <issue id="JavaPascalCase">
+        <ignore path="**/some/third/party/library/**/*.java" />
+    </issue>
+
+</lint>
